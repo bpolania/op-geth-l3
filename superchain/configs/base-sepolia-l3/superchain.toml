@@ -1,0 +1,19 @@
+name = "base-sepolia-l3"
+
+[protocol_versions_addr]
+  # This will be set after deployment
+  address = "0x0000000000000000000000000000000000000000"
+
+[superchain_config_addr]
+  # This will be set after deployment  
+  address = "0x0000000000000000000000000000000000000000"
+
+[opcm_proxy_addr]
+  # This will be set after deployment
+  address = "0x0000000000000000000000000000000000000000"
+
+[l1]
+  # Base Sepolia as L1 (instead of Ethereum)
+  chain_id = 84532
+  public_rpc = "https://sepolia.base.org"
+  explorer = "https://sepolia-explorer.base.org"

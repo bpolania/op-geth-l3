@@ -1,0 +1,54 @@
+name = "L3 on Base Sepolia Testnet"
+chain_id = 90210
+public_rpc = "http://localhost:9545"
+sequencer_rpc = "http://localhost:9545"
+explorer = ""
+superchain_level = 0
+superchain_time = 0
+batch_inbox_addr = "0x42000000000000000000000000000000000090ff"
+canyon_time = 0
+delta_time = 0
+ecotone_time = 0
+fjord_time = 0
+granite_time = 0
+holocene_time = 0
+block_time = 2
+seq_window_size = 3600
+max_sequencer_drift = 600
+data_availability_type = "eth-da"
+
+[optimism]
+  eip1559_elasticity = 10
+  eip1559_denominator = 50
+  eip1559_denominator_canyon = 250
+
+[genesis]
+  l2_time = 1735000000  # Will be updated at deployment time
+  [genesis.l1]
+    # This will reference a Base Sepolia block (not Ethereum Sepolia)
+    hash = "0x0000000000000000000000000000000000000000000000000000000000000000"
+    number = 0
+  [genesis.l2]
+    hash = "0x0000000000000000000000000000000000000000000000000000000000000000"
+    number = 0
+  [genesis.system_config]
+    batcherAddress = "0x0000000000000000000000000000000000000000"
+    overhead = "0x0000000000000000000000000000000000000000000000000000000000000834"
+    scalar = "0x00000000000000000000000000000000000000000000000000000000000f4240"
+    gasLimit = 30000000
+
+[addresses]
+  # These will be populated after deployment on Base Sepolia
+  SystemConfigProxy = "0x4200000000000000000000000000000000090a1"
+  L1CrossDomainMessengerProxy = "0x4200000000000000000000000000000000090f9"
+  L1ERC721BridgeProxy = "0x4200000000000000000000000000000000090a0"
+  L1StandardBridgeProxy = "0x4200000000000000000000000000000000090f8"
+  OptimismPortalProxy = "0x4200000000000000000000000000000000090a2"
+  DisputeGameFactoryProxy = "0x0000000000000000000000000000000000000000"
+  AnchorStateRegistryProxy = "0x0000000000000000000000000000000000000000"
+  
+[roles]
+  SystemConfigOwner = "0x0000000000000000000000000000000000000000"
+  ProxyAdminOwner = "0x0000000000000000000000000000000000000000"
+  Guardian = "0x0000000000000000000000000000000000000000"
+  Challenger = "0x0000000000000000000000000000000000000000"

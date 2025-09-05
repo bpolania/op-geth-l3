@@ -1,22 +1,74 @@
-## Go Ethereum
+# op-geth L3 - Execution Client for Layer 3 on Base
 
-Golang execution layer implementation of the Ethereum protocol.
+> **Fork Notice**: This is a fork of [ethereum-optimism/op-geth](https://github.com/ethereum-optimism/op-geth) modified to support L3 deployments on Base Sepolia. The L3 modifications are maintained in the `l3-base-sepolia` branch.
 
-[![API Reference](
-https://pkg.go.dev/badge/github.com/ethereum/go-ethereum
-)](https://pkg.go.dev/github.com/ethereum/go-ethereum?tab=doc)
-[![Go Report Card](https://goreportcard.com/badge/github.com/ethereum/go-ethereum)](https://goreportcard.com/report/github.com/ethereum/go-ethereum)
-[![Travis](https://app.travis-ci.com/ethereum/go-ethereum.svg?branch=master)](https://app.travis-ci.com/github/ethereum/go-ethereum)
-[![Discord](https://img.shields.io/badge/discord-join%20chat-blue.svg)](https://discord.gg/nthXNEv)
+## What is op-geth L3?
 
-Automated builds are available for stable releases and the unstable master branch. Binary
-archives are published at https://geth.ethereum.org/downloads/.
+op-geth L3 is a modified version of op-geth (the Optimism execution client) that enables running **Layer 3 (L3) chains** that settle to Base or other L2s instead of Ethereum mainnet. This implementation demonstrates the modularity of the OP Stack architecture.
+
+### Key Modifications for L3
+
+- **Superchain Configs**: Added configurations for Base Sepolia as L1 (instead of Ethereum)
+- **Chain Detection**: Support for L3 networks with Base as settlement layer
+- **L1 References**: Updated to use Base Sepolia (Chain ID: 84532) as L1
+- **Network Flag**: Added `--base-sepolia-l3` flag for L3 mode
+
+## L3 Architecture
+
+```
+Traditional L2:         This L3 Implementation:
+Ethereum (L1)          Ethereum Sepolia (L1)
+    ↓                       ↓
+OP Chain (L2)          Base Sepolia (L2) ← Settlement Layer
+                            ↓
+                       Your L3 Chain
+```
+
+## Quick Start for L3
+
+### Prerequisites
+
+- Go 1.21 or higher
+- Make
+- Git
+- Access to Base Sepolia RPC
+
+### Building op-geth L3
+
+```bash
+# Clone the repository
+git clone https://github.com/bpolania/op-geth-l3.git
+cd op-geth-l3
+git checkout l3-base-sepolia
+
+# Build op-geth
+make geth
+```
+
+### Running op-geth L3
+
+```bash
+# Initialize with L3 genesis
+./build/bin/geth init --datadir=./l3-data genesis.json
+
+# Run op-geth in L3 mode
+./build/bin/geth \
+  --datadir ./l3-data \
+  --http \
+  --http.port 9545 \
+  --networkid 90210 \
+  --rollup.disabletxpoolgossip
+```
+
+## L3 Configuration
+
+L3 configurations are stored in `superchain/configs/base-sepolia-l3/`:
+- `superchain.toml` - Points to Base Sepolia as L1
+- `l3-testnet.toml` - L3 chain configuration
 
 ## Building the source
 
-For prerequisites and detailed build instructions please read the [Installation Instructions](https://geth.ethereum.org/docs/getting-started/installing-geth).
-
-Building `geth` requires both a Go (version 1.23 or later) and a C compiler. You can install
+Building `geth` requires both a Go (version 1.21 or later) and a C compiler. You can install
 them using your favourite package manager. Once the dependencies are installed, run
 
 ```shell
@@ -42,6 +94,11 @@ directory.
 |  `abigen`  | Source code generator to convert Ethereum contract definitions into easy-to-use, compile-time type-safe Go packages. It operates on plain [Ethereum contract ABIs](https://docs.soliditylang.org/en/develop/abi-spec.html) with expanded functionality if the contract bytecode is also available. However, it also accepts Solidity source files, making development much more streamlined. Please see our [Native DApps](https://geth.ethereum.org/docs/developers/dapp-developer/native-bindings) page for details.                                  |
 |   `evm`    | Developer utility version of the EVM (Ethereum Virtual Machine) that is capable of running bytecode snippets within a configurable environment and execution mode. Its purpose is to allow isolated, fine-grained debugging of EVM opcodes (e.g. `evm --code 60ff60ff --debug run`).                                                                                                                                                                                                                                               |
 | `rlpdump`  | Developer utility tool to convert binary RLP ([Recursive Length Prefix](https://ethereum.org/en/developers/docs/data-structures-and-encoding/rlp)) dumps (data encoding used by the Ethereum protocol both network as well as consensus wise) to user-friendlier hierarchical representation (e.g. `rlpdump --hex CE0183FFFFFFC4C304050583616263`).                                                                                                                                                                                |
+
+## Companion Repository
+
+For complete L3 deployment including op-node, op-batcher, and deployment scripts, see:
+- [optimism-l3-base](https://github.com/bpolania/optimism-l3-base)
 
 ## Running `geth`
 
